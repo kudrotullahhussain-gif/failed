@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexShop - Premium Store</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- ================================================= -->
+    <!-- CUSTOM PIXEL TRACKING CODE (HEAD SECTION)         -->
+    <!-- Apni ekhane apnar Pixel ID bosaben                 -->
+    <!-- ================================================= -->
+    <script>
+        // Apnar Pixel ID ekhane set korun (Jeamon: "PX-987654321")
+        window.PIXEL_ID = "YOUR_PIXEL_ID_HERE"; 
+
+        // Pixel Tracker Core Function
+        window.trackPageView = function(pageName) {
+            const trackingData = {
+                pixelId: window.PIXEL_ID,
+                event: 'PageView',
+                page: pageName,
+                url: window.location.href,
+                time: new Date().toLocaleTimeString()
+            };
+            
+            // Console-e tracking log dekhabe
+            console.log("%c[PIXEL TRACKED] PageView Successful 🚀", "color: #10B981; font-weight: bold; font-size: 14px;", trackingData);
+            
+            // Visual debugger update
+            if(window.updateDebuggerUI) {
+                window.updateDebuggerUI(trackingData);
+            }
+        };
+
+        // Track initial load (Welcome Page)
+        document.addEventListener("DOMContentLoaded", function() {
+            trackPageView("Welcome Page");
+        });
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans selection:bg-indigo-500 selection:text-white">
+
+    <!-- NAVIGATION BAR -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchPage('welcome')">
+                <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-indigo-200">N</div>
+                <span class="text-2xl font-black tracking-tight bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">NexShop</span>
+            </div>
+            
+            <nav class="hidden md:flex items-center space-x-8 font-medium text-slate-600">
+                <button onclick="switchPage('welcome')" class="hover:text-indigo-600 transition">Home</button>
+                <button onclick="switchPage('products')" class="hover:text-indigo-600 transition">Products</button>
+                <a href="#features" class="hover:text-indigo-600 transition">Features</a>
+                <a href="#about" class="hover:text-indigo-600 transition">About</a>
+            </nav>
+
+            <!-- Top Right Button: Visit your products -->
+            <div>
+                <button onclick="switchPage('products')" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-lg shadow-indigo-200 transition transform active:scale-95 flex items-center space-x-2">
+                    <span>Visit your products</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main>
+        <!-- ================= WELCOME PAGE ================= -->
+        <section id="welcome-page" class="page-section">
+            <!-- Hero Section -->
+            <div class="relative overflow-hidden pt-16 pb-24 lg:pt-28 lg:pb-32">
+                <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-8">
+                        <div class="inline-flex items-center space-x-2 px-3 py-1 bg-indigo-50 border border-indigo-100 rounded-full text-indigo-700 text-sm font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-indigo-600 animate-pulse"></span>
+                            <span>Next-Gen Shopping Experience</span>
+                        </div>
+                        <h1 class="text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-tight">
+                            Discover Quality <span class="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">Products</span> Crafted For You.
+                        </h1>
+                        <p class="text-lg text-slate-600 leading-relaxed">
+                            Welcome to NexShop! Explore our exclusive collection of 10+ top-tier curated products designed to elevate your everyday lifestyle. Fast delivery and premium quality guaranteed.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center space-y-4 sm:space-y-0 sm:space-x-4">
+                            <button onclick="switchPage('products')" class="px-8 py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl shadow-xl shadow-indigo-200 transition text-center">
+                                Explore Products Now
+                            </button>
+                            <a href="#features" class="px-8 py-4 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold rounded-2xl transition text-center">
+                                Learn More
+                            </a>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <div class="w-full h-[450px] bg-gradient-to-tr from-indigo-500 to-violet-500 rounded-3xl shadow-2xl flex items-center justify-center text-white text-3xl font-bold p-8 text-center">
+                            ✨ Professional Welcome Experience<br><span class="text-lg font-normal opacity-90 mt-2 block">Pixel Tracking Active on Header</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Banner -->
+            <div id="features" class="bg-white py-20 border-y border-slate-200">
+                <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-8">
+                    <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100">
+                        <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center font-bold text-xl mb-6">🔒</div>
+                        <h3 class="text-xl font-bold mb-2">Secure Tracking</h3>
+                        <p class="text-slate-600">Advanced Pixel tracking installed in head to measure every single unique page view effortlessly.</p>
+                    </div>
+                    <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100">
+                        <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center font-bold text-xl mb-6">⚡</div>
+                        <h3 class="text-xl font-bold mb-2">Lightning Fast</h3>
+                        <p class="text-slate-600">Optimized performance ensuring seamless navigation between welcome and product pages.</p>
+                    </div>
+                    <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100">
+                        <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center font-bold text-xl mb-6">💎</div>
+                        <h3 class="text-xl font-bold mb-2">Top Quality</h3>
+                        <p class="text-slate-600">Handpicked items with detailed specs, pricing, and high-resolution visual presentation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PRODUCTS PAGE (10 PRODUCTS) ================= -->
+        <section id="products-page" class="page-section hidden py-16">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="flex items-center justify-between mb-12">
+                    <div>
+                        <h2 class="text-3xl font-extrabold tracking-tight">Our Exclusive Products</h2>
+                        <p class="text-slate-600 mt-1">Browse through our collection of 10 premium items.</p>
+                    </div>
+                    <button onclick="switchPage('welcome')" class="text-indigo-600 font-semibold hover:underline flex items-center space-x-1">
+                        <span>&larr; Back to Home</span>
+                    </button>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8" id="product-grid">
+                    <!-- Products will be injected via JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 py-12 mt-20">
+        <div class="max-w-7xl mx-auto px-6 text-center text-slate-500 text-sm">
+            &copy; 2026 NexShop. All rights reserved. Built with Head Pixel Tracking System.
+        </div>
+    </footer>
+
+    <!-- LIVE PIXEL DEBUGGER WIDGET (For verification) -->
+    <div class="fixed bottom-4 right-4 z-50 bg-slate-900 text-white p-4 rounded-2xl shadow-2xl max-w-sm w-full border border-slate-800 text-xs">
+        <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-800">
+            <span class="font-bold flex items-center space-x-1 text-emerald-400">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping mr-1"></span>
+                Pixel Tracker Debugger
+            </span>
+            <span id="pixel-id-tag" class="text-slate-400 bg-slate-800 px-2 py-0.5 rounded">ID: Not Set</span>
+        </div>
+        <div id="pixel-log" class="space-y-1 font-mono text-slate-300">
+            <div>Status: Ready & Listening...</div>
+        </div>
+    </div>
+
+    <!-- CLIENT SCRIPT FOR PAGE NAVIGATION & PRODUCTS -->
+    <script>
+        // 10 Curated Products Data
+        const products = [
+            { id: 1, name: "Ultra Wireless Pro Headphones", price: "$299.00", category: "Audio", desc: "Active noise cancellation with 40-hour battery life." },
+            { id: 2, name: "Smart Fitness Tracker Watch", price: "$149.00", category: "Wearable", desc: "Heart rate monitor, GPS, and 5ATM water resistance." },
+            { id: 3, name: "Ergonomic Mechanical Keyboard", price: "$129.00", category: "Accessories", desc: "RGB backlit tactile switches with custom aluminum frame." },
+            { id: 4, name: "4K Ultra HD Action Camera", price: "$349.00", category: "Camera", desc: "Waterproof housing with hyper-smooth stabilization." },
+            { id: 5, name: "Minimalist Leather Backpack", price: "$89.00", category: "Fashion", desc: "Genuine waterproof leather with laptop compartment." },
+            { id: 6, name: "Portable Bluetooth Speaker", price: "$79.00", category: "Audio", desc: "360-degree booming sound with deep bass." },
+            { id: 7, name: "Precision Gaming Mouse", price: "$69.00", category: "Accessories", desc: "25K DPI optical sensor with programmable buttons." },
+            { id: 8, name: "Smart LED Desk Lamp", price: "$49.00", category: "Smart Home", desc: "Adjustable color temperature with wireless charging pad." },
+            { id: 9, name: "Insulated Stainless Steel Bottle", price: "$35.00", category: "Lifestyle", desc: "Keeps drinks ice-cold for 24 hours or hot for 12 hours." },
+            { id: 10, name: "Ultra-Slim Power Bank 20000mAh", price: "$59.00", category: "Power", desc: "Fast 18W USB-C Power Delivery charging support." }
+        ];
+
+        // Render Products
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = products.map(p => `
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-3 py-1 bg-indigo-50 text-indigo-600 text-xs font-bold rounded-full">${p.category}</span>
+                            <span class="text-lg font-black text-slate-900">${p.price}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">${p.name}</h3>
+                        <p class="text-slate-600 text-sm mb-6">${p.desc}</p>
+                    </div>
+                    <button onclick="alert('Added ${p.name} to cart!')" class="w-full py-2.5 bg-slate-900 hover:bg-indigo-600 text-white font-semibold rounded-xl transition text-sm">
+                        Add to Cart
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Page Switching & Pixel Trigger Logic
+        function switchPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+            
+            if(pageId === 'welcome') {
+                document.getElementById('welcome-page').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                // Trigger Pixel PageView for Welcome Page
+                trackPageView('Welcome Page');
+            } else if(pageId === 'products') {
+                document.getElementById('products-page').classList.remove('hidden');
+                renderProducts();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                // Trigger Pixel PageView for Products Page
+                trackPageView('Products Page');
+            }
+        }
+
+        // Debugger UI updater
+        window.updateDebuggerUI = function(data) {
+            document.getElementById('pixel-id-tag').innerText = `ID: ${data.pixelId}`;
+            const logBox = document.getElementById('pixel-log');
+            logBox.innerHTML = `
+                <div class="text-emerald-400 font-bold">[${data.time}] PageView Fired!</div>
+                <div class="text-slate-300">Page: <span class="text-indigo-300">${data.page}</span></div>
+                <div class="text-slate-500 truncate">URL: ${data.url}</div>
+            `;
+        }
+
+        // Initialize Debugger ID tag on load
+        document.getElementById('pixel-id-tag').innerText = `ID: ${window.PIXEL_ID}`;
+    </script>
+</body>
+</html>
